@@ -26,6 +26,8 @@
     .find((p) => p.type === "currency").value;
   $$("[data-symbol]").forEach((el) => (el.textContent = symbol));
 
+  const still = matchMedia("(prefers-reduced-motion: reduce)");
+
   // Mobile menu
   const toggle = $(".menu-toggle");
   const nav = $(".site-nav");
@@ -69,42 +71,40 @@
   const builder = $("#builder");
   let loadExample = () => {};
   if (builder) {
-    const stack = $(".stack");
+    const till = $("#till");
     const title = $("#item-title");
     const price = $("#item-price");
     const hero = $(".hero");
-    const stage = $(".stage");
-    const photo = $("#slip-photo");
+    const door = $("#door");
     let touched = false;
 
-    // Backdrop colour of each studio photo, so the scene has no visible edges
-    const tones = {
-      painter: "#f5d994", career: "#f8db8f", makeup: "#f7da8d", nutritionist: "#f5d891",
-      dancer: "#f1bec2", accounts: "#f2c0c4", sitar: "#f4bfc5", yoga: "#f5c0c6",
-      designer: "#d9e0ec", coach: "#dde2ee", cook: "#e1e7f3", photographer: "#e2e7f3",
-    };
-    let onStage = $("img", stage).getAttribute("src");
-    const setStage = (src) => {
-      if (src === onStage) return;
-      onStage = src;
+    // A new product: the shutter comes down, the photo changes, the shutter goes up
+    let onShow = $("img", door).getAttribute("src");
+    const setDoor = (src) => {
+      if (src === onShow) return;
+      onShow = src;
       const next = new Image(824, 824);
       next.alt = "";
-      next.className = "in";
-      next.onload = () => {
-        if (src !== onStage) return;
-        const old = $$("img", stage);
-        stage.append(next);
-        old.forEach((img) => img.classList.add("out"));
-        setTimeout(() => old.forEach((img) => img.remove()), 650);
-        hero.style.setProperty("--tone", tones[src.match(/creator-(\w+)/)[1]]);
-      };
       next.src = src;
+      door.classList.add("shut");
+      const down = new Promise((done) => setTimeout(done, still.matches ? 0 : 420));
+      Promise.all([down, next.decode().catch(() => {})]).then(() => {
+        if (src !== onShow) return;
+        $("img", door).replaceWith(next);
+        door.classList.remove("shut");
+      });
     };
+    // Grow the sign with its text
+    const fit = () => {
+      title.style.height = "auto";
+      title.style.height = `${title.scrollHeight}px`;
+    };
+    addEventListener("resize", fit);
+    document.fonts?.ready.then(fit);
 
     const render = () => {
       const kind = kinds[builder.elements.kind.value];
       const amount = Math.min(Math.max(Math.round(Number(price.value) || 0), 0), 999999);
-      $("#slip-title").textContent = title.value.trim() || "Name what you’re selling";
       $("#slip-offer").textContent = kind.offer;
       $("#slip-amount").textContent = money(amount);
       $("#pay").textContent = amount ? `Pay ${money(amount)}` : "Get it free";
@@ -112,20 +112,17 @@
       $("#yours-fee").textContent = exact(feeOn(amount));
       $("#yours-total").textContent = exact(amount - feeOn(amount));
       $("#pass-text").textContent = kind.pass;
+      fit();
     };
     let tour;
     const endTour = () => clearInterval(tour);
     const setPaid = (paid) => {
-      stack.classList.toggle("paid", paid);
+      till.classList.toggle("paid", paid);
       $("#pay").disabled = paid;
       $("#pay-status").textContent = paid ? "Paid. Showing your copy and the buyer’s pass." : "";
     };
     const load = (kind, itemTitle, itemPrice, src) => {
-      const studio = src.includes("creator-");
-      setStage(studio ? src : kinds[kind].photo);
-      photo.hidden = studio;
-      if (!studio) photo.src = src;
-      stack.classList.toggle("with-photo", !studio);
+      setDoor(src);
       builder.elements.kind.value = kind;
       title.value = itemTitle;
       price.value = itemPrice;
@@ -134,11 +131,15 @@
     };
 
     builder.addEventListener("submit", (e) => e.preventDefault());
+    title.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") { e.preventDefault(); title.blur(); }
+    });
     builder.addEventListener("input", (e) => {
+      if (e.target === title) title.value = title.value.replace(/\s*\n\s*/g, " ");
       if (e.target.name === "kind") {
         const k = kinds[e.target.value];
         if (!touched) return load(e.target.value, k.title, k.price, k.photo);
-        setStage(k.photo);
+        setDoor(k.photo);
       } else {
         touched = true;
       }
@@ -158,7 +159,7 @@
 
     // Show each kind once, then stop. Any interaction stops it sooner.
     const order = ["telegram", "session", "file", "course"];
-    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (!still.matches) {
       tour = setInterval(() => {
         if (document.hidden) return;
         const kind = order.shift();
@@ -167,7 +168,6 @@
         if (!order.length) endTour();
       }, 4500);
       ["pointerdown", "focusin", "keydown"].forEach((type) => hero.addEventListener(type, endTour));
-      $(".show").addEventListener("pointerenter", endTour);
       builder.addEventListener("pointerenter", endTour);
     }
 
@@ -245,8 +245,9 @@
     wall.append(...copies());
     const all = $$(".maker", wall); // three sets; the middle one is real
 
+    // Wide screens keep one shop open in each row; the carousel has one in total
     const open = (maker) =>
-      all.forEach((m) => {
+      (small.matches ? all : $$(".maker", maker.parentElement)).forEach((m) => {
         m.classList.toggle("open", m === maker);
         $(".maker-photo", m).setAttribute("aria-expanded", m === maker);
       });
@@ -269,10 +270,9 @@
       all.forEach((_, i) => { if (Math.abs(leftOf(i) - wall.scrollLeft) < Math.abs(leftOf(best) - wall.scrollLeft)) best = i; });
       return best;
     };
-    const calm = matchMedia("(prefers-reduced-motion: reduce)");
-    const go = (i) => wall.scrollTo({ left: leftOf(i), behavior: calm.matches ? "instant" : "smooth" });
+    const go = (i) => wall.scrollTo({ left: leftOf(i), behavior: still.matches ? "instant" : "smooth" });
     const play = $("#wall-play");
-    let playing = !calm.matches, inView = false, holdUntil = 0, settle;
+    let playing = !still.matches, inView = false, holdUntil = 0, settle;
     const hold = () => (holdUntil = Date.now() + 5000);
     const label = () => (play.textContent = playing ? "Pause" : "Play");
     label();
@@ -307,7 +307,8 @@
     const setup = () => {
       if (small.matches) wall.scrollTo({ left: leftOf(count), behavior: "instant" });
       else wall.scrollLeft = 0;
-      open(small.matches ? all[count] : real[8]);
+      if (small.matches) open(all[count]);
+      else [real[0], real[8]].forEach(open);
     };
     small.addEventListener("change", setup);
     setup();
@@ -316,8 +317,29 @@
   $$(".filters button").forEach((btn) =>
     btn.addEventListener("click", () => {
       $$(".filters button").forEach((b) => b.setAttribute("aria-pressed", b === btn));
+      $(".tickets").classList.toggle("filtered", btn.dataset.kind !== "all");
       tickets.forEach((t) => (t.hidden = btn.dataset.kind !== "all" && t.dataset.kind !== btn.dataset.kind));
     }));
+
+  // Shutters below the fold stay down until you reach them, then go up once
+  $$(".maker:not(.clone) .maker-view").forEach((view, i) => {
+    const shutter = document.createElement("i");
+    shutter.className = "shutter";
+    shutter.style.setProperty("--n", (i % 6) + Math.floor(i / 6) * 2);
+    view.append(shutter);
+  });
+  if (!still.matches) {
+    const watch = new IntersectionObserver((entries) => entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.remove("waiting");
+      watch.unobserve(entry.target);
+    }), { threshold: 0.25 });
+    $$("[data-shutter]").forEach((el) => {
+      if (el.getBoundingClientRect().top < innerHeight) return;
+      el.classList.add("waiting");
+      watch.observe(el);
+    });
+  }
 
   // Fee calculator
   const calc = $("#calc");

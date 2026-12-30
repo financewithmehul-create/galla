@@ -1,4 +1,4 @@
-.admin { display: grid; grid-template-columns: 232px minmax(0, 1fr); min-height: 100vh; font-size: 1.0625rem; line-height: 1.45; }
+.admin { background: var(--desk); display: grid; grid-template-columns: 232px minmax(0, 1fr); min-height: 100vh; font-size: 1.0625rem; line-height: 1.45; }
 .admin h1 { font-size: 2.7rem; line-height: 1; }
 .admin h2 { font-size: 1.6rem; line-height: 1.1; }
 .admin .button { min-height: 44px; padding: 6px 18px; }
@@ -41,7 +41,7 @@
 
 .tools { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; }
 .tools label { display: grid; gap: 4px; font-weight: 600; }
-.admin input, .admin select { min-height: 44px; padding: 6px 12px; background: var(--white); border: 1px solid rgb(24 32 111 / 0.6); border-radius: var(--control); font-weight: 400; }
+.admin input, .admin select { min-height: 44px; padding: 6px 12px; background: var(--white); border: 1px solid rgb(7 64 47 / 0.6); border-radius: var(--control); font-weight: 400; }
 .tools input { width: min(300px, 78vw); }
 .tools .push { margin-left: auto; }
 .switch { display: flex; gap: 8px; }
@@ -72,7 +72,7 @@ td.act { text-align: right; white-space: nowrap; }
 .settings label { display: grid; gap: 6px; font-weight: 600; }
 
 dialog { border: 0; padding: 32px; width: min(540px, calc(100vw - 32px)); max-height: calc(100vh - 32px); border-radius: var(--paper); color: var(--ink); background: var(--white); }
-dialog::backdrop { background: rgb(24 32 111 / 0.55); }
+dialog::backdrop { background: rgb(7 64 47 / 0.55); }
 dialog > * + * { margin-top: 18px; }
 dialog .who img { width: 96px; height: 96px; }
 dialog dl { display: grid; gap: 6px; }
