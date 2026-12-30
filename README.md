@@ -3,6 +3,8 @@
 A website for selling courses, private groups, sessions and files from one link.
 Plain HTML, CSS and JavaScript, with no build step.
 
+Live site: https://galla-new.vercel.app
+
 - `index.html`, `pricing.html`, `login.html`, `legal.html`: the public pages
 - `admin/`: admin screens on sample data. There is no login, so it is left out of the live site by `.vercelignore`
 - `js/config.js`: brand name, email, currency and fee
