@@ -180,7 +180,7 @@
     };
   }
 
-  // What you can sell: tabs
+  // What you can sell: hover, click, tap or arrow keys all open an item
   const tabs = $$("[role=tab]");
   const pick = (tab, focus) => {
     tabs.forEach((t) => {
@@ -191,8 +191,23 @@
     });
     if (focus) tab.focus();
   };
+  // The short wait lets the mouse cross other items on its way to the panel
+  let hovered, hoverWait, mouseAt;
+  const stopHover = () => { clearTimeout(hoverWait); hovered = null; };
+  if (tabs.length) {
+    addEventListener("pointermove", (e) => (mouseAt = `${e.screenX},${e.screenY}`), { passive: true });
+  }
   tabs.forEach((tab, i) => {
-    tab.addEventListener("click", () => pick(tab));
+    tab.addEventListener("click", () => { stopHover(); pick(tab); });
+    tab.addEventListener("pointermove", (e) => {
+      if (e.pointerType !== "mouse" || hovered === tab) return;
+      // Same spot as before means the page scrolled under a still mouse
+      if (mouseAt === `${e.screenX},${e.screenY}`) return;
+      stopHover();
+      hovered = tab;
+      hoverWait = setTimeout(() => pick(tab), 90);
+    });
+    tab.addEventListener("pointerleave", stopHover);
     tab.addEventListener("keydown", (e) => {
       const next = {
         ArrowDown: i + 1, ArrowRight: i + 1, ArrowUp: i - 1, ArrowLeft: i - 1,
