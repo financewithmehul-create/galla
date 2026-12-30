@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Galla: sell courses, groups and sessions from one link</title>
+<meta name="description" content="Make a payment page for a course, private group, live session or file. Buyers get access as soon as they pay.">
+<meta name="theme-color" content="#E8ECF9">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,100..800&amp;display=swap">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><svg viewBox="0 0 32 36" aria-hidden="true"><path fill="#FFBCD0" d="M9 1h22v28H9z"/><path fill="#FFE27A" stroke="#18206F" stroke-width="2" d="M5 4h21v27H5z"/><path fill="#2B3FE0" d="M1 7h21v28l-3.5-3-3.5 3-3.500-3-3.500 3-3.500-3L1 35z"/><path stroke="#fff" stroke-width="2.500" d="M6 14h11M6 20h7"/></svg><span data-brand>Galla</span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="site-nav" id="nav" aria-label="Main">
+      <a href="index.html#sell">What you can sell</a>
+      <a href="index.html#examples">Examples</a>
+      <a href="pricing.html">Pricing</a>
+      <a class="push" href="login.html">Log in</a>
+      <a class="button" href="login.html">Create your page</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="hero" id="top" data-part="Start">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <h1>Make a payment page while you read this</h1>
+      <p class="lede">Sell courses, private groups, live sessions and files from one link. Buyers get access as soon as they pay.</p>
+      <form class="builder" id="builder" autocomplete="off">
+        <fieldset class="kinds"><legend>What are you selling?</legend>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="kind" value="course" checked><span>Course</span></label>
+            <label class="choice"><input type="radio" name="kind" value="telegram"><span>Telegram channel</span></label>
+            <label class="choice"><input type="radio" name="kind" value="session"><span>1:1 session</span></label>
+            <label class="choice"><input type="radio" name="kind" value="file"><span>File</span></label>
+          </div>
+        </fieldset>
+        <div class="field"><label for="item-title">Name</label><input id="item-title" name="title" maxlength="60" value="Watercolour skies in six lessons"></div>
+        <div class="field"><label for="item-price">Price</label><div class="money"><span data-symbol>₹</span><input id="item-price" name="price" type="number" inputmode="numeric" min="0" max="999999" value="1499"></div></div>
+        <div class="hero-actions"><a class="button" href="login.html">Create your page</a><span>Or press Pay on the slip to see what happens next.</span></div>
+      </form>
+    </div>
+    <div class="show">
+    <div class="stage" aria-hidden="true"><img src="assets/images/creator-painter.webp" width="824" height="824" alt="" fetchpriority="high"></div>
+    <div class="stack" role="group" aria-label="Preview of your payment page">
+      <div class="slip slip-offer"><div class="paper">
+        <img class="slip-photo" id="slip-photo" width="824" height="824" alt="" hidden>
+        <p class="slip-title" id="slip-title">Watercolour skies in six lessons</p>
+        <p id="slip-offer">Video lessons you can start as soon as you pay, and keep for good.</p>
+        <div class="slip-foot">
+          <div class="amount"><span>To pay</span><strong id="slip-amount">₹1,499</strong></div>
+          <button class="button" type="button" id="pay">Pay ₹1,499</button>
+          <span>Preview only. No money moves.</span>
+        </div>
+      </div></div>
+      <div class="slip slip-yours"><div class="paper">
+        <h2 style="font-size:1.6rem">Your copy</h2>
+        <dl class="lines">
+          <div><dt>Buyer paid</dt><dd id="yours-paid">₹1,499</dd></div>
+          <div><dt>Our fee (<span data-fee>5%</span>)</dt><dd id="yours-fee">₹74.95</dd></div>
+          <div class="total"><dt>You receive</dt><dd id="yours-total">₹1,424.05</dd></div>
+        </dl>
+      </div></div>
+      <div class="slip slip-pass"><div class="paper">
+        <h2 style="font-size:1.6rem">Buyer’s pass</h2>
+        <p id="pass-text">Every lesson is unlocked. Lesson one is ready to play.</p>
+        <button class="button plain" type="button" id="again">Back to the payment page</button>
+      </div></div>
+      <span class="unseen" role="status" id="pay-status"></span>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section class="makers" id="makers" data-part="Creators">
+  <div class="wrap"><div class="intro"><h2>If people ask how you do it, you can charge for it</h2><p class="lede">Pick someone to see what they could sell.</p></div></div>
+  <ul class="wall" id="wall"><li class="maker" data-kind="course" data-price="1499">
+      <button type="button" class="maker-photo" aria-expanded="false" aria-label="Painter"><img src="assets/images/creator-painter.webp" width="824" height="824" alt="" loading="lazy"></button>
+      <div class="maker-note"><span>Painter</span><h3>Watercolour skies in six lessons</h3><button type="button" class="link use">Make this page for <b>₹1,499</b></button></div>
+    </li>
+<li class="maker" data-kind="course" data-price="1200">
+      <button type="button" class="maker-photo" aria-expanded="false" aria-label="Dancer"><img src="assets/images/creator-dancer.webp" width="824" height="824" alt="" loading="lazy"></button>
+      <div class="maker-note"><span>Dancer</span><h3>Hand gestures, slowly explained</h3><button type="button" class="link use">Make this page for <b>₹1,200</b></button></div>
+    </li>
+<li class="maker" data-kind="session" data-price="1200">
+      <button type="button" class="maker-photo" aria-expanded="false" aria-label="Product designer"><img src="assets/images/creator-designer.webp" width="824" height="824" alt="" loading="lazy"></button>
+      <div class="maker-note"><span>Product designer</span><h3>Fix my portfolio, 45 minutes</h3><button type="button" class="link use">Make this page for <b>₹1,200</b></button></div>
+    </li>
+<li class="maker" data-kind="course" data-price="850">
+      <button type="button" class="maker-photo" aria-expanded="false" aria-label="Accounts teacher"><img src="assets/images/creator-accounts.webp" width="824" height="824" alt="" loading="lazy"></button>
+      <div class="maker-note"><span>Accounts teacher</span><h3>Read a balance sheet in a weekend</h3><button type="button" class="link use">Make this page for <b>₹850</b></button></div>
+    </li>
+<li class="maker" data-kind="telegram" data-price="399">
+      <button type="button" class="maker-photo" aria-expanded="false" aria-label="Strength coach"><img src="assets/images/creator-coach.webp" width="824" height="824" alt="" loading="lazy"></button>
+      <div class="maker-note"><span>Strength coach</span><h3>Three kettlebell sessions a week</h3><button type="button" class="link use">Make this page for <b>₹399</b></button></div>
+    </li>
+<li class="maker" data-kind="session" data-price="700">
+      <button type="button" class="maker-photo" aria-expanded="false" aria-label="Nutritionist"><img src="assets/images/creator-nutritionist.webp" width="824" height="824" alt="" loading="lazy"></button>
+      <div class="maker-note"><span>Nutritionist</span><h3>Plan my week of meals</h3><button type="button" class="link use">Make this page for <b>₹700</b></button></div>
+    </li>
+<li class="maker" data-kind="course" data-price="650">
+      <button type="button" class="maker-photo" aria-expanded="false" aria-label="Home cook"><img src="assets/images/creator-cook.webp" width="824" height="824" alt="" loading="lazy"></button>
+      <div class="maker-note"><span>Home cook</span><h3>Ten breads my mother made</h3><button type="button" class="link use">Make this page for <b>₹650</b></button></div>
+    </li>
+<li class="maker" data-kind="session" data-price="500">
+      <button type="button" class="maker-photo" aria-expanded="false" aria-label="Makeup artist"><img src="assets/images/creator-makeup.webp" width="824" height="824" alt="" loading="lazy"></button>
+      <div class="maker-note"><span>Makeup artist</span><h3>Find my everyday shades</h3><button type="button" class="link use">Make this page for <b>₹500</b></button></div>
+    </li>
+<li class="maker open" data-kind="course" data-price="2200">
+      <button type="button" class="maker-photo" aria-expanded="true" aria-label="Sitar player"><img src="assets/images/creator-sitar.webp" width="824" height="824" alt="" loading="lazy"></button>
+      <div class="maker-note"><span>Sitar player</span><h3>A first raga for the evening</h3><button type="button" class="link use">Make this page for <b>₹2,200</b></button></div>
+    </li>
+<li class="maker" data-kind="session" data-price="1500">
+      <button type="button" class="maker-photo" aria-expanded="false" aria-label="Career coach"><img src="assets/images/creator-career.webp" width="824" height="824" alt="" loading="lazy"></button>
+      <div class="maker-note"><span>Career coach</span><h3>Practise my interview</h3><button type="button" class="link use">Make this page for <b>₹1,500</b></button></div>
+    </li>
+<li class="maker" data-kind="telegram" data-price="299">
+      <button type="button" class="maker-photo" aria-expanded="false" aria-label="Yoga teacher"><img src="assets/images/creator-yoga.webp" width="824" height="824" alt="" loading="lazy"></button>
+      <div class="maker-note"><span>Yoga teacher</span><h3>Twenty quiet minutes, every morning</h3><button type="button" class="link use">Make this page for <b>₹299</b></button></div>
+    </li>
+<li class="maker" data-kind="file" data-price="249">
+      <button type="button" class="maker-photo" aria-expanded="false" aria-label="Photographer"><img src="assets/images/creator-photographer.webp" width="824" height="824" alt="" loading="lazy"></button>
+      <div class="maker-note"><span>Photographer</span><h3>Edit list for wedding photographers</h3><button type="button" class="link use">Make this page for <b>₹249</b></button></div>
+    </li></ul>
+  <div class="wall-controls">
+    <button type="button" class="button plain round" data-step="-1" aria-label="Previous person"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button type="button" class="button plain" id="wall-play">Pause</button>
+    <button type="button" class="button plain round" data-step="1" aria-label="Next person"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+</section>
+
+<section class="band on-white" id="sell" data-part="What you can sell">
+  <div class="wrap">
+    <div class="intro"><h2>Seven things you can put a price on</h2></div>
+    <div class="sell">
+      <div class="sell-list" role="tablist" aria-label="What you can sell"><button role="tab" id="t0" aria-controls="p0" aria-selected="true">Payment page</button>
+<button role="tab" id="t1" aria-controls="p1" aria-selected="false" tabindex=-1>Telegram channel</button>
+<button role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex=-1>Discord community</button>
+<button role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex=-1>Locked post</button>
+<button role="tab" id="t4" aria-controls="p4" aria-selected="false" tabindex=-1>Course</button>
+<button role="tab" id="t5" aria-controls="p5" aria-selected="false" tabindex=-1>Webinar or workshop</button>
+<button role="tab" id="t6" aria-controls="p6" aria-selected="false" tabindex=-1>1:1 session</button></div>
+      <div class="sell-panel" role="tabpanel" id="p0" aria-labelledby="t0" tabindex="0">
+        <img src="assets/images/product-page.webp" width="675" height="675" alt="" loading="lazy">
+        <div class="sell-text"><h3>Payment page</h3><p>A single page that takes money for one thing. Good for a fee, a workshop deposit or a service you already deliver yourself.</p>
+        <div><h4>You decide</h4><ul><li>Title, description and price</li><li>A closing date or a limit on places</li></ul></div>
+        <div class="message"><b>Payment received.</b>A receipt with your name on it.</div></div>
+      </div>
+<div class="sell-panel" role="tabpanel" id="p1" aria-labelledby="t1" tabindex="0" hidden>
+        <img src="assets/images/product-telegram.webp" width="675" height="675" alt="" loading="lazy">
+        <div class="sell-text"><h3>Telegram channel</h3><p>Charge for a private channel or group. People are let in when they pay and removed when their plan ends.</p>
+        <div><h4>You decide</h4><ul><li>Monthly, quarterly or one-time price</li><li>A reminder before each renewal</li></ul></div>
+        <div class="message"><b>You’re in.</b>A joining link that works once.</div></div>
+      </div>
+<div class="sell-panel" role="tabpanel" id="p2" aria-labelledby="t2" tabindex="0" hidden>
+        <img src="assets/images/product-discord.webp" width="675" height="675" alt="" loading="lazy">
+        <div class="sell-text"><h3>Discord community</h3><p>Sell roles in your server. Each plan opens the channels you choose and nothing else.</p>
+        <div><h4>You decide</h4><ul><li>Which role each plan gives</li><li>What happens when a plan ends</li></ul></div>
+        <div class="message"><b>Your role is ready.</b>Connect Discord and the channels appear.</div></div>
+      </div>
+<div class="sell-panel" role="tabpanel" id="p3" aria-labelledby="t3" tabindex="0" hidden>
+        <img src="assets/images/product-locked.webp" width="675" height="675" alt="" loading="lazy">
+        <div class="sell-text"><h3>Locked post</h3><p>Put a price on a photo set, a recipe, a voice note or a long read. The preview stays public.</p>
+        <div><h4>You decide</h4><ul><li>What shows before payment</li><li>A price for each post</li></ul></div>
+        <div class="message"><b>Unlocked.</b>The full post, on the same page.</div></div>
+      </div>
+<div class="sell-panel" role="tabpanel" id="p4" aria-labelledby="t4" tabindex="0" hidden>
+        <img src="assets/images/product-course.webp" width="675" height="675" alt="" loading="lazy">
+        <div class="sell-text"><h3>Course</h3><p>Upload lessons, put them in order and sell the whole set. Students pick up where they stopped.</p>
+        <div><h4>You decide</h4><ul><li>Lessons in chapters</li><li>All at once, or a new one each week</li></ul></div>
+        <div class="message"><b>Your course is open.</b>Lesson one, ready to play.</div></div>
+      </div>
+<div class="sell-panel" role="tabpanel" id="p5" aria-labelledby="t5" tabindex="0" hidden>
+        <img src="assets/images/product-webinar.webp" width="675" height="675" alt="" loading="lazy">
+        <div class="sell-text"><h3>Webinar or workshop</h3><p>Sell seats to something live. Buyers get the joining details and a reminder on the day.</p>
+        <div><h4>You decide</h4><ul><li>Date, time and number of seats</li><li>Whether a recording is included</li></ul></div>
+        <div class="message"><b>Your seat is booked.</b>The date, and a link to join.</div></div>
+      </div>
+<div class="sell-panel" role="tabpanel" id="p6" aria-labelledby="t6" tabindex="0" hidden>
+        <img src="assets/images/product-session.webp" width="675" height="675" alt="" loading="lazy">
+        <div class="sell-text"><h3>1:1 session</h3><p>Open the hours you want to work. People pay first, then choose from the times you have left.</p>
+        <div><h4>You decide</h4><ul><li>Session length and weekly hours</li><li>Notice needed to reschedule</li></ul></div>
+        <div class="message"><b>Pick a time.</b>Your free slots, in their time zone.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="examples" data-part="Examples">
+  <div class="wrap">
+    <div class="intro"><h2>Start from an example</h2><p class="lede">These are samples, not real listings. Open one in the builder and make it yours.</p></div>
+    <div class="filters" role="group" aria-label="Filter examples">
+      <button type="button" data-kind="all" aria-pressed="true">All</button>
+      <button type="button" data-kind="course" aria-pressed="false">Courses</button>
+      <button type="button" data-kind="session" aria-pressed="false">1:1 sessions</button>
+      <button type="button" data-kind="telegram" aria-pressed="false">Telegram channels</button>
+      <button type="button" data-kind="file" aria-pressed="false">Files</button>
+    </div>
+    <ul class="tickets"><li class="ticket" data-kind="course" data-price="1800">
+        <div class="ticket-photo"><img src="assets/images/example-tabla.webp" width="824" height="824" alt="Hands playing a pair of tabla" loading="lazy"><strong>₹1,800</strong></div>
+        <div class="ticket-body"><h3>Tabla from the first stroke</h3><p>Twelve lessons for people who have never sat at a drum.</p><span>Course</span><button type="button" class="link use">Try it in the builder</button></div>
+      </li>
+<li class="ticket" data-kind="session" data-price="900">
+        <div class="ticket-photo"><img src="assets/images/example-balcony.webp" width="824" height="824" alt="Potted plants on a city balcony" loading="lazy"><strong>₹900</strong></div>
+        <div class="ticket-body"><h3>Sort out my balcony garden</h3><p>Half an hour on video with your pots, your light and your dying curry leaf.</p><span>1:1 session</span><button type="button" class="link use">Try it in the builder</button></div>
+      </li>
+<li class="ticket" data-kind="file" data-price="349">
+        <div class="ticket-photo"><img src="assets/images/example-monsoon.webp" width="824" height="824" alt="A person with a yellow umbrella on a wet street" loading="lazy"><strong>₹349</strong></div>
+        <div class="ticket-body"><h3>Monsoon photo presets</h3><p>Eight presets made for grey skies, wet roads and window light.</p><span>File</span><button type="button" class="link use">Try it in the builder</button></div>
+      </li>
+<li class="ticket" data-kind="telegram" data-price="199">
+        <div class="ticket-photo"><img src="assets/images/example-chess.webp" width="824" height="824" alt="A chessboard beside a tumbler of tea" loading="lazy"><strong>₹199</strong></div>
+        <div class="ticket-body"><h3>One chess puzzle before breakfast</h3><p>A new position at 7 every morning, with the answer at night.</p><span>Telegram channel</span><button type="button" class="link use">Try it in the builder</button></div>
+      </li>
+<li class="ticket" data-kind="course" data-price="950">
+        <div class="ticket-photo"><img src="assets/images/example-bread.webp" width="824" height="824" alt="A golden loaf in a pan on a gas stove" loading="lazy"><strong>₹950</strong></div>
+        <div class="ticket-body"><h3>Bread without an oven</h3><p>Pan loaves, steamed buns and flatbreads, on one gas burner.</p><span>Course</span><button type="button" class="link use">Try it in the builder</button></div>
+      </li>
+<li class="ticket" data-kind="session" data-price="2500">
+        <div class="ticket-photo"><img src="assets/images/example-manuscript.webp" width="824" height="824" alt="Handwritten pages with a pencil and glasses" loading="lazy"><strong>₹2,500</strong></div>
+        <div class="ticket-body"><h3>Read my first chapter</h3><p>An editor reads ten pages, then talks you through them for an hour.</p><span>1:1 session</span><button type="button" class="link use">Try it in the builder</button></div>
+      </li></ul>
+  </div>
+</section>
+
+<section class="band steps" id="how" data-part="How it works">
+  <div class="wrap">
+    <div class="intro"><h2>From idea to first sale</h2></div>
+    <ol>
+      <li><h3>Write the page</h3><p>Name it, price it and say what people get.</p></li>
+      <li><h3>Share the link</h3><p>Post it wherever people already follow you.</p></li>
+      <li><h3>Get your copy</h3><p>The buyer is let in, and the sale is added to your record.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band on-yellow" id="fees" data-part="Fees">
+  <div class="wrap fees with-model">
+    <div class="fees-copy"><h2>You pay when you sell</h2><p class="lede">The fee is <span data-fee>5%</span> of each sale. There is no monthly plan.</p><a class="button plain" href="pricing.html">See pricing</a></div>
+    <img class="model" src="assets/images/product-cashbox.webp" width="675" height="675" alt="A paper cash box holding coins and a yellow slip" loading="lazy">
+    <form class="calc" id="calc">
+        <div><label for="c-price">Your price <output id="calc-price" for="c-price">₹500</output></label>
+        <input id="c-price" name="price" type="range" min="50" max="10000" step="50" value="500"></div>
+        <div><label for="c-sales">Sales in a month <output id="calc-sales" for="c-sales">40</output></label>
+        <input id="c-sales" name="sales" type="range" min="1" max="500" value="40"></div>
+        <dl class="lines">
+          <div><dt>Buyers pay</dt><dd id="calc-gross">₹20,000</dd></div>
+          <div><dt>Our fee (<span data-fee>5%</span>)</dt><dd id="calc-fee">₹1,000</dd></div>
+          <div class="total"><dt>You receive</dt><dd id="calc-net">₹19,000</dd></div>
+        </dl>
+      </form>
+  </div>
+</section>
+
+<section class="band on-white" id="quotes" hidden>
+  <div class="wrap"><div class="intro"><h2>What sellers say</h2></div><div class="quotes"></div></div>
+</section>
+
+<section class="band on-white" id="questions" data-part="Questions">
+  <div class="wrap faq"><div class="faq-head"><h2>Before you start</h2><img class="model" src="assets/images/product-files.webp" width="674" height="675" alt="" loading="lazy"></div><div><details><summary>Do I need a website?</summary><p>No. Every page you make has its own link. Put it in your bio, a story or a message.</p></details>
+<details><summary>How do buyers pay?</summary><p>The payment page shows the methods your payment provider supports, such as UPI, cards and net banking.</p></details>
+<details><summary>When does the money reach me?</summary><p>Payouts go to the bank account you add during setup. Timing depends on your payment provider.</p></details>
+<details><summary>What if someone wants a refund?</summary><p>You set the refund rule on each page, and buyers see it before they pay.</p></details>
+<details><summary>What happens when a membership ends?</summary><p>The buyer gets a reminder first. If they don’t renew, their access to the channel or server is removed.</p></details>
+<details><summary>Can I sell more than one thing?</summary><p>Yes. Make a page for each thing you sell and manage them all from one account.</p></details></div></div>
+</section>
+
+<section class="closing" data-part="Get started">
+  <div class="wrap"><h2>Your first page is half written</h2><a class="button" href="login.html">Create your page</a></div>
+  <picture><source media="(max-width: 860px)" srcset="assets/images/closing-people.webp"><img src="assets/images/closing-wide.webp" width="2400" height="894" alt="A potter, a flute teacher and a baker laughing together" loading="lazy"></picture>
+</section>
+</main>
+<footer class="site-footer" data-part="">
+  <div class="wrap">
+    <a class="brand" href="index.html"><svg viewBox="0 0 32 36" aria-hidden="true"><path fill="#FFBCD0" d="M9 1h22v28H9z"/><path fill="#FFE27A" stroke="#18206F" stroke-width="2" d="M5 4h21v27H5z"/><path fill="#2B3FE0" d="M1 7h21v28l-3.5-3-3.5 3-3.500-3-3.500 3-3.500-3L1 35z"/><path stroke="#fff" stroke-width="2.500" d="M6 14h11M6 20h7"/></svg><span data-brand>Galla</span></a>
+    <a data-email href="mailto:hello@example.com">hello@example.com</a>
+    <ul>
+      <li><a href="legal.html#terms">Terms</a></li>
+      <li><a href="legal.html#privacy">Privacy</a></li>
+      <li><a href="legal.html#refunds">Refunds</a></li>
+      <li><a href="legal.html#community">Community rules</a></li>
+    </ul>
+  </div>
+</footer>
+<script src="js/config.js"></script>
+<script src="js/main.js"></script>
+<script src="js/scroll.js"></script>
+</body>
+</html>
